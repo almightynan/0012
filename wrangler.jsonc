@@ -1,0 +1,32 @@
+{
+  "name": "0012",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-03-01",
+  "compatibility_flags": ["nodejs_compat"],
+
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS"
+  },
+
+  "ai": { "binding": "AI" },
+
+  "durable_objects": {
+    "bindings": [{ "name": "ChatAgent", "class_name": "ChatAgent" }]
+  },
+
+  // replace the id with your own, run `wrangler kv namespace create SESSIONS_KV` to get one
+  "kv_namespaces": [
+    {
+      "binding": "SESSIONS_KV",
+      "id": "d83ad846e4ea47a7a1c30561886a7bfd"
+    }
+  ],
+
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["ChatAgent"]
+    }
+  ]
+}
